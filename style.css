@@ -1,0 +1,1073 @@
+/* -------------------------------------------------------------------------- */
+/* CSS GLOBAL RESET & TYPOGRAPHY                              */
+/* -------------------------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.6;
+    color: #212121; /* Warna teks yang lebih pekat */
+    background-color: #f8f8f8; /* Latar belakang yang lebih terang */
+    overflow-x: hidden; /* Mencegah scroll horizontal */
+}
+
+a {
+    text-decoration: none;
+    color: #212121;
+    transition: color 0.3s ease-in-out;
+}
+
+/* -------------------------------------------------------------------------- */
+/* HEADER & NAVIGASI                        */
+/* -------------------------------------------------------------------------- */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 5%; /* Padding sedikit ditingkatkan */
+    background-color: #ffffff;
+    /* EFEK SHADOW PREMIUM: Lebih halus, berlapis, dan nyata */
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 5px 15px rgba(0, 0, 0, 0.04);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo h1 {
+    font-size: 1.6em;
+    font-weight: 900; /* Extra bold */
+    letter-spacing: 3px;
+    color: #990000; /* Maroon yang lebih dalam */
+    text-transform: uppercase;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.main-nav ul li {
+    margin-left: 30px; 
+}
+
+.main-nav ul li a {
+    padding: 8px 10px;
+    font-weight: 600;
+    font-size: 0.95em;
+    position: relative;
+    color: #555;
+}
+
+.main-nav ul li a:hover,
+.main-nav ul li a.active {
+    color: #990000;
+}
+
+/* EFEK GARIS BAWAH MODERN */
+.main-nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: #ff3333; /* Merah cerah untuk hover */
+    transition: width 0.3s ease-in-out;
+}
+
+.main-nav ul li a:hover::after,
+.main-nav ul li a.active::after {
+    width: 100%;
+}
+
+
+/* Ikon Keranjang Navigasi & Notifikasi */
+.cart-icon {
+    margin-left: 20px;
+    font-size: 1.3em;
+    position: relative;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.cart-icon a:hover {
+    color: #990000;
+}
+
+#cart-count {
+    background-color: #ff3333; /* Merah menyala */
+    color: white;
+    border-radius: 50%;
+    padding: 3px 6px;
+    font-size: 0.75rem;
+    position: absolute;
+    top: -8px; 
+    right: -12px;
+    min-width: 20px; 
+    height: 20px;
+    text-align: center;
+    line-height: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    z-index: 1001;
+    box-shadow: 0 2px 5px rgba(255, 51, 51, 0.5); /* Bayangan untuk notifikasi */
+}
+
+/* -------------------------------------------------------------------------- */
+/* HERO SECTION                             */
+/* -------------------------------------------------------------------------- */
+.hero-section {
+    background: url('https://media.ray-ban.com/cms/resource/image/1607092/landscape_ratio144x65/2592/1170/db1651d9330a5bbe735a85f817857c8e/EB5C51E96033F94D53E2568B9C0D6515/rb-cw-hp-remix-d.jpg') no-repeat center center/cover; 
+    height: 90vh; /* Lebih tinggi */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    position: relative;
+}
+.hero-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /* Overlay lebih gelap untuk kontras, dengan sedikit kebiruan dingin */
+    background: rgba(0, 0, 0, 0.65); 
+}
+
+.hero-content {
+    z-index: 1; 
+    padding: 0 20px;
+}
+
+.hero-content h2 {
+    font-size: 5em; /* Ukuran sangat besar */
+    margin-bottom: 15px;
+    font-weight: 900;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.6); 
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.hero-content p {
+    font-size: 1.4em;
+    font-weight: 300;
+    margin-bottom: 50px;
+}
+
+.cta-button {
+    display: inline-block;
+    /* GRADIENT CTA: Lebih kaya dan premium */
+    background-image: linear-gradient(135deg, #990000 0%, #ff3333 100%);
+    color: #fff;
+    padding: 16px 45px;
+    border-radius: 50px; 
+    font-weight: 800;
+    font-size: 1.15em;
+    transition: all 0.4s ease-in-out;
+    box-shadow: 0 8px 20px rgba(255, 51, 51, 0.4); 
+    border: none;
+    cursor: pointer;
+}
+
+.cta-button:hover {
+    background-image: linear-gradient(135deg, #cc0000 0%, #ff6666 100%);
+    transform: translateY(-3px); /* Efek lift saat hover */
+    box-shadow: 0 12px 25px rgba(255, 51, 51, 0.6);
+}
+
+/* -------------------------------------------------------------------------- */
+/* KOLEKSI PILIHAN & KARTU UMUM                       */
+/* -------------------------------------------------------------------------- */
+.featured-collections {
+    padding: 80px 5%; 
+    text-align: center;
+    background-color: #ffffff; 
+}
+
+.featured-collections h3 {
+    font-size: 2.5em;
+    margin-bottom: 60px;
+    font-weight: 800;
+    color: #212121;
+}
+
+.collection-grid, .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 30px;
+}
+
+.collection-item, .product-card {
+    background-color: #ffffff; 
+    border-radius: 16px; /* Border radius lebih besar */
+    overflow: hidden; 
+    /* SHADOW HALUS */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); 
+    transition: all 0.4s cubic-bezier(0.2, 0.5, 0.4, 1); 
+    text-align: center;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.collection-item:hover, .product-card:hover {
+    /* EFEK LIFT & SHADOW MENONJOL */
+    transform: translateY(-10px); 
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15), 0 5px 15px rgba(0, 0, 0, 0.08); 
+}
+
+/* STYLING GAMBAR */
+.collection-image, .product-image {
+    width: 100%; 
+    height: 200px; 
+    object-fit: cover; /* Gunakan cover untuk Collection, contain untuk Produk */
+    transition: transform 0.5s ease-out;
+}
+
+.product-image-container {
+    position: relative;
+    background-color: #f7f7f7; 
+    padding: 20px 0; 
+    height: 200px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; 
+}
+
+.product-card:hover .product-image {
+    transform: scale(1.1); 
+}
+
+.collection-item:hover .collection-image {
+    transform: scale(1.05);
+}
+
+/* Konten Teks di Dalam Item */
+.collection-item h4 {
+    margin: 20px 15px 5px; 
+    font-size: 1.4em;
+    font-weight: 800;
+    color: #212121;
+    text-transform: uppercase;
+}
+
+.collection-item p {
+    padding: 0 15px;
+    margin-bottom: 25px;
+    color: #6a6a6a;
+    font-size: 1em;
+}
+
+.item-link {
+    display: inline-block;
+    color: #990000;
+    padding: 12px 30px; 
+    margin-bottom: 30px;
+    border: 2px solid #990000;
+    border-radius: 50px; 
+    transition: all 0.3s;
+    font-weight: 700;
+    font-size: 1em;
+}
+
+.item-link:hover {
+    background-color: #990000;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(153, 0, 0, 0.4);
+}
+
+/* -------------------------------------------------------------------------- */
+/* USP (Unique Selling Proposition)                   */
+/* -------------------------------------------------------------------------- */
+.usp-section {
+    background-color: #1a1a1a; /* Charcoal sangat gelap dan elegan */
+    color: #fff;
+    padding: 60px 5%; 
+    text-align: center;
+}
+
+.usp-section ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 80px; 
+    margin-top: 30px;
+    font-size: 1.2em;
+}
+
+.usp-section ul li i {
+    color: #ff3333; /* Ikon merah cerah */
+    margin-right: 10px;
+    font-size: 1.5em;
+}
+
+/* -------------------------------------------------------------------------- */
+/* FOOTER                                  */
+/* -------------------------------------------------------------------------- */
+.main-footer {
+    background-color: #121212; /* Warna hitam paling pekat untuk kontras */
+    color: #bbb;
+    padding: 40px 5%;
+    text-align: center;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.social-links a {
+    color: #bbb;
+    margin-left: 25px;
+    transition: color 0.3s;
+    font-size: 1.6em;
+}
+
+.social-links a:hover {
+    color: #ff3333; 
+}
+
+/* -------------------------------------------------------------------------- */
+/* KATALOG STYLES                            */
+/* -------------------------------------------------------------------------- */
+.catalog-page-grid {
+    padding: 40px 5%;
+    max-width: 1400px; 
+    margin: 0 auto;
+}
+
+.catalog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid #e8e8e8;
+    margin-bottom: 50px;
+}
+
+.catalog-header h2 {
+    font-size: 2.5em;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.filter-sort {
+    display: flex;
+    gap: 20px;
+}
+
+.filter-btn, #sort-by {
+    padding: 12px 25px; 
+    border: 1px solid #ddd;
+    background-color: #fff;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1em;
+    border-radius: 8px; /* Sudut lebih lembut */
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s;
+}
+
+.filter-btn:hover, #sort-by:hover {
+    border-color: #990000;
+    color: #990000;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transform: translateY(-1px);
+}
+
+
+/* Detail Teks Produk */
+.discount-label {
+    top: 15px;
+    right: 15px;
+    background-color: #ff3333; /* Merah menyala */
+    color: #fff;
+    padding: 5px 12px;
+    font-size: 0.85em;
+    font-weight: 700;
+    border-radius: 50px; 
+}
+
+.product-details {
+    padding: 20px;
+    text-align: left;
+    flex-grow: 1;
+}
+
+.product-title {
+    font-size: 1.3em;
+    font-weight: 800;
+    margin: 5px 0 8px;
+    color: #212121;
+}
+
+.original-price {
+    font-size: 1em;
+    color: #a0a0a0;
+    text-decoration: line-through;
+}
+
+.current-price {
+    font-size: 1.4em;
+    font-weight: 900;
+    color: #990000; 
+    margin: 5px 0 15px 0;
+}
+
+.feature-tag {
+    font-size: 0.9em;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #555;
+}
+
+.feature-tag i {
+    margin-right: 8px;
+    color: #990000; 
+}
+
+.feature-tag.customize {
+    color: #007bff; 
+}
+
+.color-count {
+    font-size: 0.85em;
+    color: #777;
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px dashed #eee;
+}
+
+/* --- STYLING TOMBOL AKSI PRODUK --- */
+
+.product-actions {
+    display: flex;
+    gap: 12px;
+    padding: 15px 20px 20px 20px; 
+    border-top: 1px solid #f0f0f0;
+    margin-top: auto; 
+}
+
+.buy-now-btn, .add-to-cart-btn {
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 1rem;
+    border: none;
+    line-height: 1;
+    min-height: 50px; /* Dibuat lebih tinggi */
+}
+
+.buy-now-btn {
+    flex-grow: 1;
+    /* GRADIENT CTA KEDUA: Maroon mendalam */
+    background-image: linear-gradient(to right, #6d0000 0%, #990000 100%);
+    color: white;
+    box-shadow: 0 4px 10px rgba(109, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.buy-now-btn:hover {
+    background-image: linear-gradient(to right, #4a0000 0%, #6d0000 100%);
+    box-shadow: 0 6px 15px rgba(109, 0, 0, 0.6);
+    transform: translateY(-2px);
+}
+
+.add-to-cart-btn {
+    width: 50px; 
+    height: 50px; 
+    background-color: #ffeb3b; /* Kuning cerah */
+    color: #212121;
+    box-shadow: 0 2px 5px rgba(255, 235, 59, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.add-to-cart-btn i {
+    color: #212121;
+    font-size: 1.3rem; 
+}
+
+.add-to-cart-btn:hover {
+    background-color: #fdd835;
+    transform: scale(1.05);
+}
+
+/* -------------------------------------------------------------------------- */
+/* CART DRAWER                              */
+/* -------------------------------------------------------------------------- */
+.cart-drawer {
+    position: fixed;
+    top: 0;
+    right: -420px; 
+    width: 420px; /* Lebar yang cukup */
+    height: 87%;
+    background-color: #fff;
+    box-shadow: -8px 0 25px rgba(0, 0, 0, 0.2); /* Shadow yang lebih dalam */
+    z-index: 2000; /* Z-index sangat tinggi */
+    transition: right 0.5s cubic-bezier(0.65, 0.05, 0.36, 1); /* Transisi slide yang elegan */
+    display: flex;
+    flex-direction: column;
+    padding: 30px; 
+}
+
+.cart-drawer.open {
+    right: 0; 
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 25px;
+    border-bottom: 3px solid #f0f0f0;
+    margin-bottom: 20px;
+}
+
+.cart-header h3 {
+    font-size: 1.8em;
+    font-weight: 800;
+    color: #212121;
+}
+
+.close-btn {
+    font-size: 2em;
+    cursor: pointer;
+    color: #777;
+    transition: color 0.3s;
+}
+
+.close-btn:hover {
+    color: #ff3333;
+}
+
+.cart-items-container {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding-right: 10px; /* Untuk estetika scrollbar */
+    /* Custom scrollbar untuk tampilan modern */
+    scrollbar-width: thin;
+    scrollbar-color: #990000 #f5f5f5;
+}
+
+.cart-item {
+    padding: 20px 0;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    border-bottom: 1px solid #eee; 
+}
+
+.cart-item img {
+    width: 120px;       /* ukuran ideal */
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.cart-item-details {
+    flex-grow: 1;
+    text-align: left;
+}
+
+.cart-item-details h4 {
+    font-size: 1.1em;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.cart-item-details p {
+    font-size: 0.9em;
+    color: #555;
+    margin-bottom: 3px;
+}
+
+.remove-item-btn {
+    background: none;
+    border: none;
+    color: #ff3333;
+    font-size: 1.5em;
+    cursor: pointer;
+    transition: color 0.3s;
+    line-height: 1;
+}
+
+.remove-item-btn:hover {
+    color: #990000;
+}
+
+.cart-footer {
+    padding-top: 30px;
+    border-top: 2px solid #212121; 
+}
+
+.total-price {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.4em;
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: #212121;
+}
+
+.checkout-btn {
+    display: block;
+    width: 100%;
+    background-image: linear-gradient(to right, #990000 0%, #cc0000 100%); 
+    color: #fff;
+    padding: 18px; 
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1em;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 5px 15px rgba(153, 0, 0, 0.4);
+}
+
+.checkout-btn:hover {
+    background-image: linear-gradient(to right, #6d0000 0%, #990000 100%);
+    box-shadow: 0 8px 20px rgba(109, 0, 0, 0.5);
+    transform: translateY(-1px);
+}
+
+.empty-message {
+    font-size: 1.2em;
+    font-style: italic;
+    color: #999;
+    text-align: center;
+    padding: 50px 0;
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* RESPONSIVENESS                              */
+/* -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+    .hero-content h2 {
+        font-size: 3.5em;
+    }
+    .hero-content p {
+        font-size: 1.1em;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-header {
+        padding: 15px 5%;
+    }
+
+    .main-nav {
+        display: none; /* Menyembunyikan navigasi di perangkat kecil (Bisa diganti dengan menu burger) */
+    }
+
+    .hero-section {
+        height: 65vh;
+    }
+    .hero-content h2 {
+        font-size: 2.5em;
+    }
+    .hero-content p {
+        font-size: 1em;
+    }
+    
+    .usp-section ul {
+        flex-direction: column;
+        gap: 30px;
+        font-size: 1em;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .social-links a {
+        margin: 0 10px;
+    }
+
+    .catalog-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .filter-sort {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .cart-drawer {
+        width: 90%; 
+        right: -90%;
+    }
+}
+
+/* Scrollbar Customization (Modern Look) */
+.cart-items-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.cart-items-container::-webkit-scrollbar-track {
+    background: #f5f5f5;
+    border-radius: 10px;
+}
+
+.cart-items-container::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
+
+.cart-items-container::-webkit-scrollbar-thumb:hover {
+    background: #990000;
+}
+
+/* ==================================== */
+/* ===== HALAMAN ABOUT US (TERBARU) ===== */
+/* ==================================== */
+
+/* BAGIAN 1: HERO KHUSUS (Menggantikan about-hero) */
+.about-hero-improved {
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                url('https://media.oakley.com/cms/caas/v1/media/1749638/data/7f10d7390e1ed4a59cfe551313097fe4/landscape_ratio1440x810/2600/ww-oo-360-hub-fhr-d.jpg') no-repeat center center fixed; /* fixed untuk efek parallax */
+    background-size: cover;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+}
+
+.hero-text-content {
+    max-width: 900px;
+    padding: 20px;
+}
+
+.hero-text-content .subtitle {
+    font-size: 1.2em;
+    font-weight: 600;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.hero-text-content h1 {
+    font-family: 'Montserrat', serif; /* Font berbeda untuk penekanan */
+    font-size: 4em;
+    font-weight: 700;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* BAGIAN 2: NARASI BERPISAH (SPLIT SECTION) */
+.story-split-section {
+    display: flex;
+    flex-wrap: wrap; /* Untuk responsif */
+    align-items: center;
+    background-color: #fff;
+    min-height: 500px;
+}
+
+.split-image-left, .split-content-right {
+    flex: 1 1 50%; /* Kedua bagian mengambil 50% lebar */
+    min-width: 300px;
+}
+
+.split-image-left img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.split-content-right {
+    padding: 60px 5%;
+}
+
+.split-content-right h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2em;
+    margin-bottom: 20px;
+    color: #800000;
+}
+
+.split-content-right p {
+    font-size: 1em;
+    margin-bottom: 20px;
+    color: #555;
+    line-height: 1.8;
+}
+
+.cta-secondary-button {
+    display: inline-block;
+    background-color: #3C0008;
+    color: #fff;
+    padding: 10px 25px;
+    border-radius: 50px; /* Tombol Pil */
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.3s;
+    margin-top: 10px;
+}
+
+.cta-secondary-button:hover {
+    background-color: #800000;
+    transform: translateY(-2px);
+}
+
+/* BAGIAN 3: NILAI-NILAI INTI (Enhanced) */
+.core-values-section {
+    padding: 60px 5%;
+    background-color: #f7f7f7;
+    text-align: center;
+}
+
+.core-values-section h2 {
+    font-family: 'Montserrat', serif;
+    font-size: 2.5em;
+    margin-bottom: 50px;
+}
+
+.values-grid-enhanced {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.value-item-enhanced {
+    max-width: 300px;
+    padding: 30px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    background-color: #fff;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.value-item-enhanced:hover {
+    transform: translateY(-8px);
+    border-color: #800000;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.value-item-enhanced i {
+    font-size: 3em;
+    color: #800000;
+    margin-bottom: 15px;
+}
+
+.value-item-enhanced h4 {
+    font-size: 1.3em;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+
+/* BAGIAN 4: TIM (Dipertahankan, sedikit diperbaiki) */
+.team-section {
+    padding: 60px 5%;
+    text-align: center;
+    background-color: #fff; /* Diubah ke putih untuk kontras */
+}
+
+.team-section h3 {
+    font-family: 'Montserrat', serif;
+    font-size: 2.5em;
+    margin-bottom: 40px;
+}
+
+/* Media Query untuk Responsif */
+@media (max-width: 768px) {
+    .story-split-section {
+        flex-direction: column;
+    }
+
+    .split-image-left {
+        order: 2; /* Pindah gambar ke bawah */
+    }
+
+    .split-content-right {
+        order: 1; /* Pindah konten ke atas */
+        padding: 40px 5%;
+    }
+}
+
+/* ==================================== */
+/* ===== PERBAIKAN STYLING PRODUK PROMO (CSS) ===== */
+/* ==================================== */
+
+/* HERO PROMO (Dipastikan tetap elegan) */
+.promo-hero {
+    background-color: #800000;
+    color: #fff;
+    padding: 60px 5%;
+    text-align: center;
+}
+
+.promo-hero h1 {
+    font-size: 3em;
+    margin-bottom: 15px;
+    font-family: 'Montserrat', serif; 
+}
+
+.promo-hero p {
+    font-size: 1.1em;
+    font-weight: 400;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* CONTAINER UTAMA PROMO */
+.promo-product-grid {
+    padding: 50px 5%;
+    background-color: #f4f4f4;
+}
+
+/* HEADER KHUSUS KATALOG DI HALAMAN PROMO */
+.catalog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.catalog-header h2 {
+    font-family: 'Montserrat', serif;
+    font-size: 1.8em;
+    color: #3C0008;
+}
+
+/* Grid Katalog (Menggunakan gaya yang sudah ada, 3 kolom di desktop) */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+/* KARTU PRODUK */
+.product-card {
+    /* ... (Gaya product-card sebelumnya, pastikan transisi hover ada) ... */
+    transition: box-shadow 0.3s, transform 0.3s;
+}
+
+/* CONTAINER GAMBAR & LABEL DISKON */
+.product-image-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.product-image {
+    width: 100%;
+    height: 200px; /* Tinggi standar gambar produk */
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+/* LABEL DISKON (Pita yang menonjol) */
+.discount-label {
+    position: absolute;
+    top: 15px;
+    left: 0;
+    background-color: #ff0000; /* Merah untuk menarik perhatian */
+    color: white;
+    padding: 6px 15px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border-radius: 0 5px 5px 0;
+    z-index: 10;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* DETAIL PRODUK (Harga dan Teks) */
+.product-details {
+    padding: 15px;
+    text-align: left;
+    flex-grow: 1;
+}
+
+.product-title {
+    font-size: 1.15em;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.feature-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    color: #800000;
+    background-color: #fcebeb;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.feature-tag i {
+    margin-right: 5px;
+}
+
+/* STYLING HARGA */
+.original-price {
+    font-size: 0.9rem;
+    color: #999;
+    text-decoration: line-through; /* Coret harga asli */
+    margin-bottom: 3px;
+    line-height: 1;
+}
+
+.current-price {
+    font-size: 1.4em; /* Harga baru dibuat lebih besar */
+    color: #ff0000; /* Warna merah untuk harga diskon */
+    font-weight: 700;
+    margin-bottom: 10px;
+    line-height: 1;
+}
+
+.color-count {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+/* FOOTER PROMO (T&C) */
+.promo-footer-info {
+    padding: 50px 5%;
+    text-align: center;
+    background-color: #fff;
+}
+
+.promo-footer-info h2 {
+    color: #800000;
+    margin-bottom: 30px;
+    font-family: 'Montserrat', serif;
+}
+
+.voucher-code {
+    background-color: #f7f7f7; 
+    padding: 15px;
+    border-radius: 5px;
+    margin-top: 25px;
+    font-size: 1.1em;
+    font-weight: 600;
+    text-align: center;
+    color: #3C0008;
+    border: 1px dashed #800000; 
+}

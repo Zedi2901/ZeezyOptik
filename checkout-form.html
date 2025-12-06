@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Checkout - ZEEZY OPTIK</title>
+
+    <!-- Font (optional) -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+    /* ==================================== */
+    /* ===== HALAMAN CHECKOUT (checkout-form.html) ===== */
+    /* ==================================== */
+
+    :root {
+        --maroon: #800000;
+        --dark-maroon: #3C0008;
+        --green: #28a745;
+        --red-500: #ef4444;
+    }
+
+    *{box-sizing:border-box}
+    body{font-family: 'Montserrat', sans-serif; margin:0; background:#f7f7f7; color:#222}
+
+    .checkout-page-container {
+        padding: 40px 5%;
+    }
+
+    .checkout-wrapper {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        gap: 40px;
+        flex-wrap: wrap; /* Agar responsif */
+    }
+
+    /* BAGIAN KIRI: FORMULIR */
+    .checkout-form-section {
+        flex: 2; /* Mengambil 2/3 lebar */
+        min-width: 350px;
+        background-color: #fff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .checkout-title {
+        font-size: 2em;
+        margin-bottom: 12px;
+        color: var(--dark-maroon);
+    }
+
+    /* Indikator Tahapan (Steps) */
+    .checkout-steps {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 24px;
+        position: relative;
+    }
+
+    .checkout-steps::before {
+        content: '';
+        position: absolute;
+        top: 18px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background-color: #eee;
+        z-index: 1;
+    }
+
+    .step {
+        flex: 1;
+        text-align: center;
+        padding: 8px 0;
+        position: relative;
+        font-weight: 600;
+        color: #aaa;
+        transition: color 0.3s;
+        z-index: 2;
+    }
+
+    .step::before {
+        content: '';
+        display: block;
+        width: 34px;
+        height: 34px;
+        background-color: #ddd;
+        border-radius: 50%;
+        margin: 0 auto 8px;
+        line-height: 34px;
+        color: white;
+        font-size: 14px;
+        transition: background-color 0.3s, transform .2s;
+    }
+
+    .step.active {
+        color: var(--maroon);
+    }
+
+    .step.active::before {
+        background-color: var(--maroon);
+        content: '\2713'; /* checkmark */
+        font-weight: 700;
+        transform: scale(1.05);
+    }
+
+    /* Formulir Steps */
+    .form-step { display:none; }
+    .form-step.active { display:block; }
+
+    .form-step h3 {
+        font-size: 1.25em;
+        margin-bottom: 14px;
+        color: var(--maroon);
+        border-bottom: 1px solid #eee;
+        padding-bottom: 10px;
+    }
+
+    .form-group { margin-bottom: 16px; }
+
+    .form-group label { display:block; margin-bottom:8px; font-weight:600; }
+
+    input[type="text"], input[type="email"], input[type="tel"], textarea, select {
+        width:100%;
+        padding:10px 12px;
+        border:1px solid #ddd;
+        border-radius:6px;
+        font-size:1em;
+        transition: border-color .25s, box-shadow .25s;
+        font-family: inherit;
+        background:#fff;
+    }
+
+    input:focus, textarea:focus, select:focus {
+        border-color: var(--maroon);
+        box-shadow: 0 0 0 4px rgba(128,0,0,0.08);
+        outline:none;
+    }
+
+    /* Swatches */
+    .swatches { display:flex; flex-wrap:wrap; gap:10px; }
+    .swatch {
+        width:40px; height:40px; border-radius:50%;
+        border:2px solid #ddd; cursor:pointer; transition: transform .15s, box-shadow .15s, border-color .15s;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+    }
+    .swatch:hover { transform: scale(1.06); }
+    .swatch.active {
+        transform: scale(1.12);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+        border-color: var(--red-500);
+    }
+
+    /* error highlight helpers */
+    .error {
+        border-color: var(--red-500) !important;
+        box-shadow: 0 0 0 4px rgba(239,68,68,0.08);
+    }
+    .label-error { color: var(--red-500); }
+
+    /* Opsi Pembayaran */
+    .payment-option { border:1px solid #eee; padding:12px; margin-bottom:10px; border-radius:6px; transition:border-color .2s; }
+    .payment-option:hover { border-color: var(--maroon); }
+    .payment-option input[type="radio"] { margin-right:10px; }
+
+    .action-buttons { display:flex; justify-content:space-between; gap:12px; margin-top:18px; }
+
+    .cta-button {
+        background: linear-gradient(90deg,#b91c1c,#7f1d1d);
+        color:#fff;
+        padding:12px 18px;
+        border-radius:8px;
+        border:none;
+        cursor:pointer;
+        font-weight:700;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+    .cta-secondary { background:#f3f3f3; color:#333; padding:12px 18px; border-radius:8px; border:1px solid #e0e0e0; cursor:pointer; }
+
+    .full-width { width:100%; }
+
+    /* Voucher */
+    .coupon-group { display:flex; gap:10px; align-items:flex-end; }
+    .coupon-group input { flex:1; }
+
+    .apply-btn { background:#ccc; color:#333; padding:10px 12px; border:none; border-radius:6px; cursor:pointer; }
+    .apply-btn:hover{ background:#aaa; }
+
+    /* Review Summary */
+    .review-summary { padding:14px; border:1px solid #eee; border-radius:8px; margin-bottom:12px; }
+    .review-item { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px dashed #eee; }
+    .mt-20 { margin-top:20px; }
+
+    /* BAGIAN KANAN: SUMMARY PESANAN */
+    .order-summary-section {
+        flex: 1; /* Mengambil 1/3 lebar */
+        min-width: 300px;
+        background-color: #fff;
+        padding: 30px;
+        border-radius: 10px;
+        height: fit-content; /* Sesuai tinggi konten */
+        border: 1px solid #f0f0f0;
+    }
+    .order-summary-section h3 { font-size:1.4em; margin-bottom:12px; color:var(--maroon); }
+
+    .summary-item { display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px dashed #eee; color:#555; }
+    .summary-item.discount span:last-child { color: var(--green); font-weight:600; }
+    .summary-total { display:flex; justify-content:space-between; padding:14px 0 0; margin-top:10px; border-top:2px solid var(--maroon); }
+    .summary-total h4 { font-size:1.1em; color:var(--dark-maroon); }
+
+    .tax-note { display:block; text-align:right; font-size:.85em; color:#888; margin-top:8px; }
+
+    /* Message box */
+    #messageBox { display:none; padding:12px; border-radius:10px; margin-bottom:12px; font-weight:600; }
+    #messageBox.show { display:block; }
+
+    /* Steps small screens */
+    @media (max-width:900px){
+        .checkout-wrapper { flex-direction:column; }
+        .order-summary-section { order:-1; margin-bottom:18px }
+    }
+    </style>
+</head>
+<body>
+
+<main class="checkout-page-container">
+    <div class="checkout-wrapper">
+
+        <!-- FORM KIRI -->
+        <section class="checkout-form-section" aria-labelledby="checkoutTitle">
+            <h1 id="checkoutTitle" class="checkout-title">Langkah Pembayaran</h1>
+
+            <div id="messageBox" role="status" aria-live="polite"></div>
+
+            <!-- steps -->
+            <div class="checkout-steps" aria-hidden="false">
+                <div class="step active" data-step="1">1. Info Pengiriman</div>
+                <div class="step" data-step="2">2. Pembayaran</div>
+                <div class="step" data-step="3">3. Tinjauan</div>
+            </div>
+
+            <form id="checkoutForm" novalidate>
+
+                <!-- STEP 1 -->
+                <div class="form-step active" id="step-1">
+                    <h3>Alamat & Kontak</h3>
+                    <div class="form-group">
+                        <label for="nama">Nama Lengkap <span class="text-required">*</span></label>
+                        <input type="text" id="nama" name="nama" placeholder="Nama Lengkap">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email (Opsional)</label>
+                        <input type="email" id="email" name="email" placeholder="nama.anda@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telepon">Nomor Telepon (WhatsApp) <span class="text-required">*</span></label>
+                        <input type="tel" id="telepon" name="telepon" placeholder="62812xxxxxxx">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="alamat">Alamat Lengkap <span class="text-required">*</span></label>
+                        <textarea id="alamat" name="alamat" rows="3" placeholder="Jalan, No, RT/RW, Kelurahan, Kecamatan, Kota"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product">Produk</label>
+                        <input type="text" id="productName" name="product" readonly value="Kacamata Eksklusif">
+                    </div>
+
+                    <div class="action-buttons" style="margin-top:8px;">
+                        <div></div>
+                        <button type="button" class="cta-button" id="toStep2">Lanjut ke Pembayaran →</button>
+                    </div>
+                </div>
+
+                <!-- STEP 2 -->
+                <div class="form-step" id="step-2" aria-hidden="true">
+                    <h3>Metode Pembayaran & Pilihan</h3>
+
+                    <div class="form-group">
+                        <label id="label-frame">Warna Frame <span class="text-required">*</span></label>
+                        <div id="frameColors" class="swatches" role="list" aria-labelledby="label-frame">
+                            <div class="swatch" data-value="Hitam" title="Hitam" style="background:#000;" role="listitem" tabindex="0"></div>
+                            <div class="swatch" data-value="Silver" title="Silver" style="background:#9b9b9b;" role="listitem" tabindex="0"></div>
+                            <div class="swatch" data-value="Gold" title="Gold" style="background:#caa42a;" role="listitem" tabindex="0"></div>
+                            <div class="swatch" data-value="Cokelat" title="Cokelat" style="background:#4e2507;" role="listitem" tabindex="0"></div>
+                        </div>
+                        <input type="hidden" id="frameColor" name="frameColor">
+                    </div>
+
+                    <div class="form-group">
+                        <label id="label-lens">Warna Lensa <span class="text-required">*</span></label>
+                        <div id="lensColors" class="swatches" role="list" aria-labelledby="label-lens">
+                            <div class="swatch" data-value="Abu-abu" title="Abu-abu" style="background:#5b5757;" role="listitem" tabindex="0"></div>
+                            <div class="swatch" data-value="Hijau" title="Hijau" style="background:#1c452e;" role="listitem" tabindex="0"></div>
+                            <div class="swatch" data-value="Biru" title="Biru" style="background:#063667;" role="listitem" tabindex="0"></div>
+                            <div class="swatch" data-value="Cokelat" title="Cokelat" style="background:#4d0770;" role="listitem" tabindex="0"></div>
+                        </div>
+                        <input type="hidden" id="lensColor" name="lensColor">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pembayaran">Pilih Metode Pembayaran <span class="text-required">*</span></label>
+                        <select id="pembayaran" name="pembayaran">
+                            <option value="">-- Pilih Metode --</option>
+                            <option>Transfer Bank</option>
+                            <option>QRIS</option>
+                            <option>Virtual Account</option>
+                            <option>Paylatter</option>
+                            <option>E-Wallet</option>
+                            <option>COD (Bayar di Tempat)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group coupon-group">
+                        <div style="flex:1">
+                            <label for="coupon">Kode Voucher (Opsional)</label>
+                            <input type="text" id="coupon" placeholder="Contoh: ZEEZYHEMAT">
+                        </div>
+                        <div>
+                            <button type="button" class="apply-btn" id="applyCoupon">Terapkan</button>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="button" class="cta-secondary" id="backToStep1">← Kembali</button>
+                        <button type="button" class="cta-button" id="toStep3">Tinjau Pesanan →</button>
+                    </div>
+                </div>
+
+                <!-- STEP 3 -->
+                <div class="form-step" id="step-3" aria-hidden="true">
+                    <h3>Tinjauan Akhir</h3>
+
+                    <div class="review-summary" id="reviewSummaryBox">
+                        <h4>Pengiriman ke:</h4>
+                        <p id="review-nama">Nama: -</p>
+                        <p id="review-alamat">Alamat: -</p>
+
+                        <h4>Metode Pembayaran:</h4>
+                        <p id="review-payment">-</p>
+
+                        <h4 class="mt-20">Item yang Dipesan:</h4>
+                        <div class="review-item">
+                            <p><strong id="review-product">Produk Demo (x1)</strong></p>
+                            <p id="review-item-price">Rp 0</p>
+                        </div>
+                        <div class="review-item">
+                            <p><strong>Warna Frame:</strong></p>
+                            <p id="review-frame">-</p>
+                        </div>
+                        <div class="review-item">
+                            <p><strong>Warna Lensa:</strong></p>
+                            <p id="review-lens">-</p>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="button" class="cta-secondary" id="backToStep2">← Edit Pembayaran</button>
+                        <button type="submit" class="cta-button full-width" id="placeOrderBtn">PESAN SEKARANG & BAYAR</button>
+                    </div>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- SUMMARY KANAN -->
+        <aside class="order-summary-section" aria-labelledby="summaryTitle">
+            <h3 id="summaryTitle">Rincian Pesanan</h3>
+
+            <div class="summary-item">
+                <span id="summary-subtitle">Subtotal (1 Item)</span>
+                <span id="summary-subtotal">Rp 1.750.000</span>
+            </div>
+            <div class="summary-item">
+                <span>Biaya Pengiriman</span>
+                <span id="summary-shipping">Rp 20.000</span>
+            </div>
+            <div class="summary-item discount" id="summary-discount-row" style="display:none;">
+                <span>Diskon Voucher (<span id="summary-coupon-code"></span>)</span>
+                <span id="summary-discount">- Rp 0</span>
+            </div>
+
+            <div class="summary-total">
+                <h4>Total yang Harus Dibayar</h4>
+                <h4 id="summary-total">Rp 1.770.000</h4>
+            </div>
+
+            <small class="tax-note">Harga sudah termasuk PPN (jika berlaku).</small>
+        </aside>
+    </div>
+</main>
+
+<script>
+/* ===========================
+   KODE JAVASCRIPT (Fitur)
+   - Steps navigation
+   - Swatch selection (frame + lens)
+   - Validasi + highlight + scroll
+   - MessageBox (error/success)
+   - Ambil produk dari URL
+   - Kirim pesan via WhatsApp (wa.me)
+   - Kalkulasi harga + voucher
+   =========================== */
+
+/* CONFIG */
+const ADMIN_NUMBER = "6285157402776"; // Ganti sesuai nomor admin (format internasional tanpa +)
+const DEFAULT_SUBTOTAL = 1750000; // contoh subtotal default (2 item pada mockup)
+const DEFAULT_SHIPPING = 20000;
+const COUPONS = {
+    "ZEEZYHEMAT": { type: "percent", value: 10 }, // 10% diskon
+    "HEMAT50": { type: "fixed", value: 50000 } // contoh voucher lain
+};
+
+/* STATE */
+let couponApplied = null;
+let subtotal = DEFAULT_SUBTOTAL;
+let shipping = DEFAULT_SHIPPING;
+
+/* DOM refs */
+const steps = Array.from(document.querySelectorAll('.step'));
+const formSteps = Array.from(document.querySelectorAll('.form-step'));
+const messageBox = document.getElementById('messageBox');
+
+const frameColors = document.getElementById('frameColors');
+const lensColors = document.getElementById('lensColors');
+const frameInput = document.getElementById('frameColor');
+const lensInput = document.getElementById('lensColor');
+
+const productNameInput = document.getElementById('productName');
+
+const summarySubtotalEl = document.getElementById('summary-subtotal');
+const summaryShippingEl = document.getElementById('summary-shipping');
+const summaryDiscountRow = document.getElementById('summary-discount-row');
+const summaryDiscountEl = document.getElementById('summary-discount');
+const summaryTotalEl = document.getElementById('summary-total');
+const summaryCouponCodeEl = document.getElementById('summary-coupon-code');
+
+const reviewNama = document.getElementById('review-nama');
+const reviewAlamat = document.getElementById('review-alamat');
+const reviewPayment = document.getElementById('review-payment');
+const reviewProduct = document.getElementById('review-product');
+const reviewItemPrice = document.getElementById('review-item-price');
+const reviewFrame = document.getElementById('review-frame');
+const reviewLens = document.getElementById('review-lens');
+
+const couponInput = document.getElementById('coupon');
+const applyCouponBtn = document.getElementById('applyCoupon');
+
+/* Helper tampil pesan */
+function showMessage(text, type='success', timeout=4500) {
+    messageBox.textContent = text;
+    messageBox.className = ''; // reset classes
+    messageBox.classList.add('show');
+    messageBox.style.display = 'block';
+    if (type === 'error') {
+        messageBox.style.background = '#ffe6e6';
+        messageBox.style.color = '#a11';
+    } else {
+        messageBox.style.background = '#e8f7ea';
+        messageBox.style.color = '#166534';
+    }
+    if (timeout > 0) {
+        clearTimeout(messageBox._hid);
+        messageBox._hid = setTimeout(() => { messageBox.style.display='none'; }, timeout);
+    }
+}
+
+/* currency formatting (IDR) */
+function formatIDR(n) {
+    return 'Rp ' + Number(n).toLocaleString('id-ID');
+}
+
+/* update summary price */
+function updateSummary() {
+    summarySubtotalEl.textContent = formatIDR(subtotal);
+    summaryShippingEl.textContent = formatIDR(shipping);
+
+    if (couponApplied) {
+        let discAmt = 0;
+        if (couponApplied.type === 'percent') {
+            discAmt = Math.round(subtotal * (couponApplied.value / 100));
+        } else {
+            discAmt = couponApplied.value;
+        }
+        summaryDiscountRow.style.display = 'flex';
+        summaryDiscountEl.textContent = '- ' + formatIDR(discAmt);
+        summaryCouponCodeEl.textContent = couponApplied.code;
+        let total = subtotal + shipping - discAmt;
+        if (total < 0) total = 0;
+        summaryTotalEl.textContent = formatIDR(total);
+    } else {
+        summaryDiscountRow.style.display = 'none';
+        let total = subtotal + shipping;
+        summaryTotalEl.textContent = formatIDR(total);
+    }
+}
+
+/* load product from URL param if ada */
+(function populateProductFromUrl() {
+    try {
+        const params = new URLSearchParams(window.location.search);
+        const product = params.get('product');
+        const price = params.get('price'); // optional price override (angka)
+        if (product) productNameInput.value = decodeURIComponent(product);
+        if (price && !isNaN(Number(price))) subtotal = Number(price);
+    } catch (e) { /* ignore */ }
+    updateSummary();
+})();
+
+/* STEPS HANDLING */
+function goToStep(stepNumber) {
+    // clamp 1..3
+    const s = Math.max(1, Math.min(3, stepNumber));
+    steps.forEach((el, idx) => {
+        if (idx < s) el.classList.add('active'); else el.classList.remove('active');
+    });
+    formSteps.forEach(fs => fs.classList.remove('active'));
+    document.getElementById('step-' + s).classList.add('active');
+
+    // aria hidden handling
+    formSteps.forEach((fs, idx) => {
+        const stepIndex = idx+1;
+        fs.setAttribute('aria-hidden', stepIndex === s ? 'false' : 'true');
+    });
+}
+
+document.getElementById('toStep2').addEventListener('click', () => {
+    // basic validate step 1
+    const required = ['nama','telepon','alamat'];
+    let ok = true;
+    for (let id of required) {
+        const el = document.getElementById(id);
+        el.classList.remove('error');
+        if (!el.value || el.value.trim()==='') {
+            el.classList.add('error');
+            ok = false;
+            if (ok === false) el.scrollIntoView({behavior:'smooth', block:'center'});
+        }
+    }
+    if (!ok) { showMessage('Lengkapi Nama, Telepon, dan Alamat terlebih dahulu.', 'error', 6000); return; }
+    goToStep(2);
+});
+
+document.getElementById('backToStep1').addEventListener('click', () => goToStep(1));
+document.getElementById('toStep3').addEventListener('click', () => {
+    // validate step 2 fields: frame, lens, pembayaran
+    let ok = true;
+    // clear existing errors
+    document.getElementById('label-frame').classList.remove('label-error');
+    document.getElementById('label-lens').classList.remove('label-error');
+    document.getElementById('pembayaran').classList.remove('error');
+
+    if (!frameInput.value) { document.getElementById('label-frame').classList.add('label-error'); ok=false; }
+    if (!lensInput.value) { document.getElementById('label-lens').classList.add('label-error'); ok=false; }
+    if (!document.getElementById('pembayaran').value) { document.getElementById('pembayaran').classList.add('error'); ok=false; }
+
+    if (!ok) {
+        showMessage('Pilih warna Frame & Lensa, serta metode pembayaran.', 'error', 6000);
+        // scroll to first error label
+        const elToScroll = document.querySelector('.label-error') || document.getElementById('pembayaran');
+        if (elToScroll) elToScroll.scrollIntoView({behavior:'smooth', block:'center'});
+        return;
+    }
+
+    // populate review fields
+    reviewNama.textContent = 'Nama: ' + (document.getElementById('nama').value || '-');
+    reviewAlamat.textContent = 'Alamat: ' + (document.getElementById('alamat').value || '-');
+    reviewPayment.textContent = document.getElementById('pembayaran').value || '-';
+    reviewProduct.textContent = productNameInput.value + ' (x1)';
+    reviewItemPrice.textContent = formatIDR(subtotal);
+    reviewFrame.textContent = frameInput.value;
+    reviewLens.textContent = lensInput.value;
+
+    goToStep(3);
+});
+
+document.getElementById('backToStep2').addEventListener('click', () => goToStep(2));
+
+/* SWATCH LOGIC (supports keyboard) */
+function initSwatches(containerEl, inputEl) {
+    const sws = Array.from(containerEl.querySelectorAll('.swatch'));
+    sws.forEach(s => {
+        s.addEventListener('click', () => select(s));
+        s.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); select(s); }
+            if (ev.key === 'ArrowRight') { ev.preventDefault(); const nx = sws[(sws.indexOf(s)+1)%sws.length]; nx.focus(); }
+            if (ev.key === 'ArrowLeft') { ev.preventDefault(); const idx = (sws.indexOf(s)-1+sws.length)%sws.length; sws[idx].focus(); }
+        });
+    });
+    function select(s) {
+        sws.forEach(x => x.classList.remove('active'));
+        s.classList.add('active');
+        inputEl.value = s.dataset.value || '';
+        // clear error highlight
+        const label = containerEl.previousElementSibling;
+        if (label) label.classList.remove('label-error');
+    }
+}
+
+initSwatches(frameColors, frameInput);
+initSwatches(lensColors, lensInput);
+
+/* COUPON APPLY */
+applyCouponBtn.addEventListener('click', () => {
+    const code = (couponInput.value || '').trim().toUpperCase();
+    if (!code) { showMessage('Masukkan kode voucher.', 'error'); return; }
+    if (COUPONS[code]) {
+        couponApplied = { ...COUPONS[code], code };
+        showMessage('Voucher ' + code + ' berhasil diterapkan.', 'success', 3000);
+    } else {
+        couponApplied = null;
+        showMessage('Kode voucher tidak valid.', 'error', 4500);
+    }
+    updateSummary();
+});
+
+/* PLACE ORDER (submit) -> build WA message */
+document.getElementById('checkoutForm').addEventListener('submit', function(e){
+    e.preventDefault();
+
+    // Full validation across steps: name/telp/alamat/frame/lens/pembayaran
+    const requiredIds = ['nama','telepon','alamat','pembayaran'];
+    let ok = true;
+    let firstEl = null;
+    // clear errors
+    requiredIds.forEach(id => document.getElementById(id).classList.remove('error'));
+    document.getElementById('label-frame').classList.remove('label-error');
+    document.getElementById('label-lens').classList.remove('label-error');
+
+    for (let id of requiredIds) {
+        const el = document.getElementById(id);
+        if (!el.value || el.value.trim()==='') {
+            el.classList.add('error');
+            if (!firstEl) firstEl = el;
+            ok = false;
+        }
+    }
+    if (!frameInput.value) { document.getElementById('label-frame').classList.add('label-error'); if (!firstEl) firstEl = document.getElementById('label-frame'); ok=false; }
+    if (!lensInput.value) { document.getElementById('label-lens').classList.add('label-error'); if (!firstEl) firstEl = document.getElementById('label-lens'); ok=false; }
+
+    if (!ok) {
+        showMessage('Mohon lengkapi semua kolom yang bertanda bintang (*).', 'error', 6000);
+        if (firstEl) firstEl.scrollIntoView({behavior:'smooth', block:'center'});
+        return;
+    }
+
+    // build payload
+    const data = {
+        produk: productNameInput.value || '(Tidak diisi)',
+        frame: frameInput.value,
+        lensa: lensInput.value,
+        nama: document.getElementById('nama').value.trim(),
+        telepon: document.getElementById('telepon').value.trim(),
+        email: document.getElementById('email').value.trim() || '(Tidak Diisi)',
+        alamat: document.getElementById('alamat').value.trim(),
+        pembayaran: document.getElementById('pembayaran').value,
+        subtotal, shipping, coupon: couponApplied ? couponApplied.code : null
+    };
+
+    const pesan = `[PESANAN BARU VIA WEBSITE]\n\n` +
+                  `*Produk:* ${data.produk}\n` +
+                  `*Warna Frame:* ${data.frame}\n` +
+                  `*Warna Lensa:* ${data.lensa}\n\n` +
+                  `*DETAIL PEMBELI:*\n` +
+                  `Nama: ${data.nama}\n` +
+                  `No. Telp: ${data.telepon}\n` +
+                  `Email: ${data.email}\n` +
+                  `Alamat: ${data.alamat}\n\n` +
+                  `*PEMBAYARAN:*\n` +
+                  `Metode: ${data.pembayaran}\n` +
+                  (data.coupon ? `Voucher: ${data.coupon}\n` : '') +
+                  `\nMohon diproses. Terima kasih.`;
+
+    // show success message then open WA
+    showMessage('Pesanan berhasil dikonfirmasi. Mengarahkan ke WhatsApp...', 'success', 4000);
+
+    // open wa.me in new tab
+    const waURL = `https://wa.me/${ADMIN_NUMBER}?text=${encodeURIComponent(pesan)}`;
+    setTimeout(() => window.open(waURL, '_blank'), 600);
+});
+
+/* Update summary on load & when coupon changes */
+updateSummary();
+
+/* small UX: trim inputs on blur */
+Array.from(document.querySelectorAll('input[type="text"], input[type="tel"], input[type="email"], textarea')).forEach(i => {
+    i.addEventListener('blur', () => { i.value = i.value.trim(); });
+});
+
+/* Preselect first swatches (optional). If you don't want defaults, comment these two lines) */
+const firstFrame = frameColors.querySelector('.swatch');
+const firstLens = lensColors.querySelector('.swatch');
+if (firstFrame && !frameInput.value) firstFrame.click();
+if (firstLens && !lensInput.value) firstLens.click();
+
+/* set initial review product price */
+reviewItemPrice.textContent = formatIDR(subtotal);
+
+/* If you want "enter" on coupon to apply */
+couponInput && couponInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); applyCouponBtn.click(); } });
+
+</script>
+
+</body>
+</html>

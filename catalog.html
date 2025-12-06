@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Produk - ZEEZY OPTIK</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    </head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">
+            <h1>ZEEZY OPTIK</h1>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="promo.html">Promo</a></li>
+                <li><a href="catalog.html" class="active">Katalog</a></li>
+                <li class="cart-icon">
+                    <a href="#" id="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cart-count">0</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main class="catalog-page-grid">
+        
+        <div class="catalog-header">
+            <h2>KATALOG PRODUK</h2>
+            <div class="filter-sort">
+                <button class="filter-btn">Filter <i class="fas fa-filter"></i></button>
+                <select name="sort" id="sort-by">
+                    <option value="newest">Terbaru</option>
+                    <option value="price-asc">Harga Terendah</option>
+                    <option value="price-desc">Harga Tertinggi</option>
+                </select>
+            </div>
+        </div>
+
+        <section class="product-grid">
+
+    <div class="product-card" data-product-name="AVIATOR CLASSIC">
+        <div class="product-image-container">
+            <img src="https://images2.ray-ban.com//cdn-record-files-pi/f2a2b356-cf47-4e4c-bd0e-a35900057b03/453350a3-3444-4336-95dd-ad1b007c0da8/0RB3025__L0205__STD__shad__qt.png?impolicy=RB_Product_clone&width=720&bgc=%23f2f2f2" alt="AVIATOR CLASSIC" class="product-image" onclick="window.location.href='product-detail-1.html';">
+        </div>
+        <div class="product-details" onclick="window.location.href='product-detail-1.html';">
+            <h3 class="product-title">AVIATOR CLASSIC</h3>
+            <p class="current-price">Rp4.200.000</p>
+            <div class="feature-tag"><i class="fas fa-check"></i> Polarized</div>
+            <p class="color-count">1/3 Colors</p>
+        </div>
+        <div class="product-actions">
+            <a href="checkout-form.html" class="buy-now-btn">Beli Sekarang</a>
+            <button class="add-to-cart-btn"><i class="fas fa-shopping-cart"></i></button>
+        </div>
+    </div>
+
+    <div class="product-card" data-product-name="VAGABOND">
+        <div class="product-image-container">
+            <img src="https://images2.ray-ban.com//cdn-record-files-pi/33fcc539-34ff-4391-9e71-afe200984d66/2436cb6b-afa9-4e36-a488-afe200a1ba93/0RBR0102S__92023A__P21__shad__qt.png?impolicy=RB_Product_clone&width=720&bgc=%23f2f2f2" alt="VAGABOND" class="product-image" onclick="window.location.href='product-detail-2.html';">
+        </div>
+        <div class="product-details" onclick="window.location.href='product-detail-2.html';">
+            <h3 class="product-title">VAGABOND</h3>
+            <p class="current-price">Rp4.300.000</p>
+            <div class="feature-tag customize"><i class="fas fa-palette"></i> CUSTOMIZE</div>
+            <p class="color-count">1/3 Colors</p>
+        </div>
+        <div class="product-actions">
+            <a href="checkout-form.html?product=VAGABOND" class="buy-now-btn">Beli Sekarang</a>
+            <button class="add-to-cart-btn"><i class="fas fa-shopping-cart"></i></button>
+        </div>
+    </div>
+
+    <div class="product-card" data-product-name="SHOOTER">
+        <div class="product-image-container">
+            <img src="https://images2.ray-ban.com//cdn-record-files-pi/6cfbe5ac-3bcb-4d9f-8fb2-ab6b0097520b/514eb514-dbfb-4141-bf52-ac60014f7a4c/0RB3138__W3401__STD__shad__qt.png?impolicy=RB_Product_clone&width=720&bgc=%23f2f2f2" alt="SHOOTER" class="product-image" onclick="window.location.href='product-detail-3.html';">
+        </div>
+        <div class="product-details" onclick="window.location.href='product-detail-3.html';">
+            <h3 class="product-title">SHOOTER</h3>
+            <p class="current-price">Rp4.000.000</p>
+            <p class="color-count">1/3 Colors</p>
+        </div>
+        <div class="product-actions">
+            <a href="checkout-form.html?product=SHOOTER" class="buy-now-btn">Beli Sekarang</a>
+            <button class="add-to-cart-btn"><i class="fas fa-shopping-cart"></i></button>
+        </div>
+    </div>
+
+    <div class="product-card" data-product-name="ORIGINAL WAYFARER CHROMANCE">
+        <div class="product-image-container">
+            <img src="https://images2.ray-ban.com//cdn-record-files-pi/9f3caeb3-af15-4079-bdb4-add7004b8530/1f311754-afe7-41c8-a30e-addc011fc1d0/0RB2140__1333G6__STD__shad__qt.png?impolicy=RB_Product_clone&width=720&bgc=%23f2f2f2" alt="ORIGINAL WAYFARER CHROMANCE" class="product-image" onclick="window.location.href='product-detail-4.html';">
+        </div>
+        <div class="product-details" onclick="window.location.href='product-detail-4.html';">
+            <h3 class="product-title">ORIGINAL WAYFARER CHROMANCE</h3>
+            <p class="current-price">Rp5.900.000</p>
+            <div class="feature-tag"><i class="fas fa-check"></i> UV Protection</div>
+            <p class="color-count">1/3 Colors</p>
+        </div>
+        <div class="product-actions">
+            <a href="checkout-form.html?product=ORIGINAL%20WAYFARER%20CHROMANCE" class="buy-now-btn">Beli Sekarang</a>
+            <button class="add-to-cart-btn"><i class="fas fa-shopping-cart"></i></button>
+        </div>
+    </div>
+
+    <div class="product-card" data-product-name="METEOR CLASSIC">
+        <div class="product-image-container">
+            <img src="https://images2.ray-ban.com//cdn-record-files-pi/c89d1c00-ab79-4f38-bee5-a90701439b95/f400c957-8dba-4200-bfee-ad420148d616/0RB2168__901_31__STD__shad__qt.png?impolicy=RB_Product_clone&width=720&bgc=%23f2f2f2" alt="METEOR CLASSIC" class="product-image" onclick="window.location.href='product-detail-5.html';">
+        </div>
+        <div class="product-details" onclick="window.location.href='product-detail-5.html';">
+            <h3 class="product-title">METEOR CLASSIC</h3>
+            <p class="current-price">Rp5.400.000</p>
+            <p class="color-count">1/3 Colors</p>
+        </div>
+        <div class="product-actions">
+            <a href="checkout-form.html?product=HEXAGONAL%20FLAT%20LENS" class="buy-now-btn">Beli Sekarang</a>
+            <button class="add-to-cart-btn"><i class="fas fa-shopping-cart"></i></button>
+        </div>
+    </div>
+
+    <div class="product-card" data-product-name="JEFFREY">
+        <div class="product-image-container">
+            <img src="https://images2.ray-ban.com//cdn-record-files-pi/d5288183-ef33-49ec-a9d4-abfd01456033/8f42078c-4446-4851-892c-ad57012d50bf/0RB2190__901_58__STD__shad__qt.png?impolicy=RB_Product_clone&width=720&bgc=%23f2f2f2" alt="JEFFREY" class="product-image" onclick="window.location.href='product-detail-6.html';">
+        </div>
+        <div class="product-details" onclick="window.location.href='product-detail-6.html';">
+            <h3 class="product-title">JEFFREY</h3>
+            <p class="current-price">Rp5.700.000</p>
+            <div class="feature-tag"><i class="fas fa-check"></i> Premium Frame</div>
+            <p class="color-count">1/2 Colors</p>
+        </div>
+        <div class="product-actions">
+            <a href="checkout-form.html?product=CLUBMASTER%20CLASSIC" class="buy-now-btn">Beli Sekarang</a>
+            <button class="add-to-cart-btn"><i class="fas fa-shopping-cart"></i></button>
+        </div>
+    </div>
+
+    <div class="product-card" data-product-name="DAVID">
+        <div class="product-image-container">
+            <img src="https://images2.ray-ban.com//cdn-record-files-pi/7df9fa07-26e8-48a1-9f1b-ae1400b22302/58ef12a0-60ba-4f20-931f-ae1400b62695/0RB3582__004_71__STD__shad__qt.png?impolicy=RB_Product_clone&width=720&bgc=%23f2f2f2" alt="DAVID" class="product-image" onclick="window.location.href='product-detail-7.html';">
+        </div>
+        <div class="product-details" onclick="window.location.href='product-detail-7.html';">
+            <h3 class="product-title">DAVID</h3>
+            <p class="current-price">Rp4.500.000</p>
+            <p class="color-count">1/3 Colors</p>
+        </div>
+        <div class="product-actions">
+            <a href="checkout-form.html?product=AVIATOR%20FLASH%20LENS" class="buy-now-btn">Beli Sekarang</a>
+            <button class="add-to-cart-btn"><i class="fas fa-shopping-cart"></i></button>
+        </div>
+    </div>
+
+    <div class="product-card" data-product-name="JACK">
+        <div class="product-image-container">
+            <img src="https://images2.ray-ban.com//cdn-record-files-pi/a1f7a80b-fe76-4e05-8cc9-ac85000bf94f/d606f45e-4dae-48bc-a82c-ac85014d946f/0RB3565__002_48__STD__shad__qt.png?impolicy=RB_Product_clone&width=720&bgc=%23f2f2f2" alt="AVIATOR GOLD EDITION" class="product-image" onclick="window.location.href='product-detail-8.html';">
+        </div>
+        <div class="product-details" onclick="window.location.href='product-detail-8.html';">
+            <h3 class="product-title">JACK</h3>
+            <p class="current-price">Rp4.200.000</p>
+            <div class="feature-tag"><i class="fas fa-star"></i> Limited Edition</div>
+            <p class="color-count">1/3 Colors</p>
+        </div>
+        <div class="product-actions">
+            <a href="checkout-form.html?product=AVIATOR%20GOLD%20EDITION" class="buy-now-btn">Beli Sekarang</a>
+            <button class="add-to-cart-btn"><i class="fas fa-shopping-cart"></i></button>
+        </div>
+    </div>
+
+    <div class="product-card" data-product-name="THALIA">
+        <div class="product-image-container">
+            <img src="https://images2.ray-ban.com//cdn-record-files-pi/b8ffec97-3643-4446-b91d-ac84004247f4/e13a4984-8bd6-4b06-ac76-ac850131a490/0RB2195__902_57__STD__shad__qt.png?impolicy=RB_Product_clone&width=720&bgc=%23f2f2f2" alt="THALIA" class="product-image" onclick="window.location.href='product-detail-9.html';">
+        </div>
+        <div class="product-details" onclick="window.location.href='product-detail-9.html';">
+            <h3 class="product-title">THALIA</h3>
+            <p class="current-price">Rp4.200.000</p>
+            <p class="color-count">1/4 Colors</p>
+        </div>
+        <div class="product-actions">
+            <a href="checkout-form.html?product=ERIKA%20CLASSIC" class="buy-now-btn">Beli Sekarang</a>
+            <button class="add-to-cart-btn"><i class="fas fa-shopping-cart"></i></button>
+        </div>
+    </div>
+
+    <div class="product-card" data-product-name="META VANGUARD">
+        <div class="product-image-container">
+            <img src="https://assets2.oakley.com/cdn-record-files-pi/11b37f76-4948-4a65-8b8a-b2fa00ff19f7/66de4804-0fc7-4c0c-ad28-b2fa00ff1d29/0OW8001__800101__P21__shad__qt.png?impolicy=OO_ratio&width=2000" alt="META VANGUARD" class="product-image" onclick="window.location.href='product-detail-10.html';">
+        </div>
+        <div class="product-details" onclick="window.location.href='product-detail-10.html';">
+            <h3 class="product-title">META VANGUARD</h3>
+            <p class="current-price">Rp8.500.000</p>
+            <p class="color-count">1/3 Colors</p>
+        </div>
+        <div class="product-actions">
+            <a href="checkout-form.html?product=OVAL%20CLASSIC" class="buy-now-btn">Beli Sekarang</a>
+            <button class="add-to-cart-btn"><i class="fas fa-shopping-cart"></i></button>
+        </div>
+    </div>
+
+    <div class="product-card" data-product-name="RADAR® EV PATH®">
+        <div class="product-image-container">
+            <img src="https://assets2.oakley.com/cdn-record-files-pi/359bc1e6-bc77-4e8f-9578-a71000709bfb/8cc3229d-75b8-4223-ae6f-ad7901526257/0OO9208__920852__P21__shad__qt.png?impolicy=OO_ratio&width=2000" alt="RADAR® EV PATH®" class="product-image" onclick="window.location.href='product-detail-11.html';">
+        </div>
+        <div class="product-details" onclick="window.location.href='product-detail-11.html';">
+            <h3 class="product-title">RADAR® EV PATH®</h3>
+            <p class="current-price">Rp3.350.000</p>
+            <p class="color-count">1/3 Colors</p>
+        </div>
+        <div class="product-actions">
+            <a href="checkout-form.html?product=ROUND%20CLASSIC" class="buy-now-btn">Beli Sekarang</a>
+            <button class="add-to-cart-btn"><i class="fas fa-shopping-cart"></i></button>
+        </div>
+    </div>
+
+    <div class="product-card" data-product-name="SUTRO">
+        <div class="product-image-container">
+            <img src="https://assets2.oakley.com/cdn-record-files-pi/ec3374b1-79b1-46f3-91a2-a984011bb5a1/f59ddf96-32d0-4aae-9e5a-ad63011137ba/0OO9406__940603__P21__shad__qt.png?impolicy=OO_ratio&width=2000" alt="SUTRO" class="product-image" onclick="window.location.href='product-detail-12.html';">
+        </div>
+        <div class="product-details" onclick="window.location.href='product-detail-12.html';">
+            <h3 class="product-title">SUTRO</h3>
+            <p class="current-price">Rp3.400.000</p>
+            <p class="color-count">1/3 Colors</p>
+        </div>
+        <div class="product-actions">
+            <a href="checkout-form.html?product=AVIATOR%20NEW%20MODEL" class="buy-now-btn">Beli Sekarang</a>
+            <button class="add-to-cart-btn"><i class="fas fa-shopping-cart"></i></button>
+        </div>
+    </div>
+    <div id="cart-drawer" class="cart-drawer">
+    <div class="cart-header">
+        <h3>🛒 Keranjang Belanja</h3>
+        <button id="close-cart-btn" class="close-btn">&times;</button>
+    </div>
+    <div id="cart-items-container" class="cart-items-container">
+        <p id="empty-cart-message" class="empty-message">Keranjang Anda kosong.</p>
+    </div>
+    <div class="cart-footer">
+        <p>Total: <span id="cart-total">Rp0</span></p>
+        <a href="checkout-form.html" class="checkout-btn">Lanjut ke Pembayaran</a>
+    </div>
+</div>
+
+</section>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <p>&copy; 2025 RAY-OPTICS. Semua Hak Dilindungi.</p>
+            <div class="social-links">
+                <a href="#">Instagram</a> | <a href="#">Facebook</a> | <a href="#">Twitter</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
